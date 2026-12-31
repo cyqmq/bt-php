@@ -1,0 +1,22 @@
+# Logs / runtime output
+*.log
+/logs/
+
+# Test scratch space
+/tests/tmp/
+
+# Editors / IDEs
+.idea/
+.vscode/
+*.swp
+*~
+
+# PHP tooling
+/vendor/
+composer.lock
+.phpunit.result.cache
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
