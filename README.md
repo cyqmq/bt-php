@@ -15,17 +15,15 @@
 
 ## 1. 快速开始
 
-项目位置：`C:\Users\Administrator\bt-php`
+```bash
+git clone https://github.com/cyqmq/bt-php.git
+cd bt-php
+php bin/bt.php --help
+```
 
-本机 PHP 不在 `PATH` 中，`bt.cmd` 会自动按以下顺序查找 PHP：
-
-1. 环境变量 `PHP_BT_PHP` 指定的 `php.exe`
-2. `PATH` 中的 `php`
-3. `%LOCALAPPDATA%\Temp\opencode\php\php.exe`（本机已有 PHP 8.4.29）
+Windows 下也可以用 `bt.cmd`（等价于 `php bin\bt.php`）。它会依次查找环境变量 `PHP_BT_PHP` 指定的 `php.exe` 和 `PATH` 中的 `php`：
 
 ```bat
-cd /d C:\Users\Administrator\bt-php
-
 bt.cmd --help
 bt.cmd info ubuntu.torrent
 bt.cmd download ubuntu.torrent -d D:\Downloads
@@ -34,10 +32,11 @@ bt.cmd seed ubuntu.torrent -d D:\Downloads -p 6881
 bt.cmd create D:\share\myfile.iso -o myfile.torrent -t udp://tracker.example:6969/announce
 ```
 
-如果你的 PHP 已在 `PATH` 中，也可以直接运行：
+如果 PHP 不在 `PATH` 中，可以先指定解释器路径：
 
-```bash
-php bin/bt.php download xxx.torrent -d /path/to/save
+```bat
+set PHP_BT_PHP=C:\php\php.exe
+bt.cmd --help
 ```
 
 没有 Tracker（或 Tracker 被墙 / 内网环境）时，可以直接指定做种端地址：
@@ -133,10 +132,8 @@ bt.cmd info xxx.torrent
 ## 4. 测试
 
 ```powershell
-$php = "$env:LOCALAPPDATA\Temp\opencode\php\php.exe"
-cd C:\Users\Administrator\bt-php
-& $php tests\run.php     # 单元测试：26 项
-& $php tests\e2e.php     # 端到端测试：7 个场景，真实回环 TCP/UDP 通信
+php tests\run.php     # 单元测试：26 项
+php tests\e2e.php     # 端到端测试：7 个场景，真实回环 TCP/UDP 通信
 ```
 
 - `tests/run.php`：Bencode 编解码/非法输入、Torrent 解析与路径安全、TorrentBuilder、Storage 跨文件读写/校验/修复/续传、DownloadState 选择器/接收/endgame/内存预算。
